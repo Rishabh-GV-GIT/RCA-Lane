@@ -575,6 +575,11 @@
         <field>QuoteLineItem.ValidationResult</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.Custom_Uplift__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Quote-Read/Create/Edit</label>
     <objectPermissions>

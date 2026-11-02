@@ -255,6 +255,11 @@
         <field>AssetStatePeriod.ManualPrice__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Account.CustomUplift__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Asset-Read/Edit/Create</label>
     <objectPermissions>
