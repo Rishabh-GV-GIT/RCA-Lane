@@ -84,15 +84,45 @@
         <pricingProcedureOutputMapList>
             <fieldName>Discount_Percent__c</fieldName>
             <isPricingRecipeActive>false</isPricingRecipeActive>
-            <outputFieldName>0lPFf0000000d7p</outputFieldName>
+            <outputFieldName>0lPHF0000000Lvc</outputFieldName>
             <outputType>AdjustmentValue</outputType>
         </pricingProcedureOutputMapList>
         <pricingProcedureOutputMapList>
             <fieldName>Adjustment_Type__c</fieldName>
             <isPricingRecipeActive>false</isPricingRecipeActive>
-            <outputFieldName>0lPFf0000000d7q</outputFieldName>
+            <outputFieldName>0lPHF0000000Lvd</outputFieldName>
             <outputType>AdjustmentType</outputType>
         </pricingProcedureOutputMapList>
+        <pricingRecipe>NGPDefaultRecipe</pricingRecipe>
+    </pricingRecipeTableMapping>
+    <pricingRecipeTableMapping>
+        <isInternal>false</isInternal>
+        <lookupTableDeveloperName>Custom_Prices</lookupTableDeveloperName>
+        <pricingComponentType>LISTPRICE</pricingComponentType>
+        <pricingRecipe>NGPDefaultRecipe</pricingRecipe>
+    </pricingRecipeTableMapping>
+    <pricingRecipeTableMapping>
+        <isInternal>false</isInternal>
+        <lookupTableDeveloperName>Term_Discounts</lookupTableDeveloperName>
+        <pricingComponentType>CUSTOMDISCOUNT</pricingComponentType>
+        <pricingProcedureOutputMapList>
+            <fieldName>Discount__c</fieldName>
+            <isPricingRecipeActive>false</isPricingRecipeActive>
+            <outputFieldName>0lPHF0000000Niz</outputFieldName>
+            <outputType>AdjustmentValue</outputType>
+        </pricingProcedureOutputMapList>
+        <pricingProcedureOutputMapList>
+            <fieldName>Tier_Type__c</fieldName>
+            <isPricingRecipeActive>false</isPricingRecipeActive>
+            <outputFieldName>0lPHF0000000Nj1</outputFieldName>
+            <outputType>AdjustmentType</outputType>
+        </pricingProcedureOutputMapList>
+        <pricingRecipe>NGPDefaultRecipe</pricingRecipe>
+    </pricingRecipeTableMapping>
+    <pricingRecipeTableMapping>
+        <isInternal>false</isInternal>
+        <lookupTableDeveloperName>CostBook_Entry_Decision_Table</lookupTableDeveloperName>
+        <pricingComponentType>CUSTOMDISCOUNT</pricingComponentType>
         <pricingRecipe>NGPDefaultRecipe</pricingRecipe>
     </pricingRecipeTableMapping>
     <pricingUsageSubType>RevenueCloud</pricingUsageSubType>
