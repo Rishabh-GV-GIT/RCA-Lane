@@ -47,6 +47,10 @@
                 <behavior>Edit</behavior>
                 <field>Customer_Tier__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CustomUplift__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

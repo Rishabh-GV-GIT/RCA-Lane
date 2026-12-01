@@ -46,11 +46,23 @@
                 <behavior>Edit</behavior>
                 <field>GroupOrder__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CustomPrice__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
+                <behavior>Edit</behavior>
+                <field>RampUpliftType</field>
+            </layoutItems>
+            <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>TotalPrice</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>OrderActionId</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -107,6 +119,47 @@
     <multilineLayoutFields>Description</multilineLayoutFields>
     <multilineLayoutFields>OrderId</multilineLayoutFields>
     <relatedLists>
+        <fields>RTEL.NAME</fields>
+        <fields>RTEL.ERROR_MESSAGE</fields>
+        <fields>RTEL.PRIMARY_RECORD</fields>
+        <relatedList>RevenueTransactionErrorLogs</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Product2</fields>
+        <fields>Quantity</fields>
+        <fields>UnitPrice</fields>
+        <fields>TotalPrice</fields>
+        <fields>Description</fields>
+        <relatedList>RelatedOrderItemCCSList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Name</fields>
+        <fields>Amount</fields>
+        <fields>TotalTaxAmount</fields>
+        <relatedList>OrderItemAdjustmentLineItems</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>AttributeName</fields>
+        <fields>AttributeValue</fields>
+        <fields>AttributeDefinition</fields>
+        <fields>AttributePicklistValue</fields>
+        <relatedList>OrderItemAttribute</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Name</fields>
+        <fields>AssociatedOrderItem</fields>
+        <fields>AssociatedOrderItemRole</fields>
+        <fields>AssociatedOrderItemPricing</fields>
+        <fields>AssociatedQuantScaleMethod</fields>
+        <relatedList>AssociatedOrderItemRelationships</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>Name</fields>
+        <fields>MainOrderItem</fields>
+        <fields>MainOrderItemRole</fields>
+        <relatedList>MainOrderItemRelationships</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>Name</fields>
         <fields>ReferenceNumber</fields>
         <fields>ReferenceDate</fields>
@@ -120,4 +173,10 @@
     <showEmailCheckbox>false</showEmailCheckbox>
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
+    <summaryLayout>
+        <masterLabel>00hHF000001z62a</masterLabel>
+        <sizeX>4</sizeX>
+        <sizeY>0</sizeY>
+        <summaryLayoutStyle>Default</summaryLayoutStyle>
+    </summaryLayout>
 </Layout>

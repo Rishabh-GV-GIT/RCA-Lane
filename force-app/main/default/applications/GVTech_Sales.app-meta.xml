@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Contract_Record_Page2</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Contract</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Contract_Record_Page2</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Contract</pageOrSobjectType>
+    </actionOverrides>
     <brand>
         <headerColor>#E1468B</headerColor>
         <logo>GV_Mantra_Logo_1</logo>
@@ -53,6 +71,7 @@
     <tabs>standard-Order</tabs>
     <tabs>standard-Contract</tabs>
     <tabs>standard-report</tabs>
+    <tabs>Allow_Selling__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>GVTech_Sales_UtilityBar</utilityBar>
 </CustomApplication>

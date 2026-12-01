@@ -115,6 +115,38 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
+        <name>Check_if_quote_is_approved</name>
+        <label>Check if quote is approved</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_5</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lock_the_Quote_record</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Lock_Or_Unlock</name>
         <label>Lock Or Unlock</label>
         <locationX>0</locationX>
@@ -141,7 +173,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Lock_the_Quote_record</targetReference>
+                <targetReference>END_ELEMENT_3</targetReference>
             </connector>
             <label>Lock</label>
         </rules>
@@ -153,6 +185,11 @@
     </ends>
     <ends>
         <name>END_ELEMENT_4</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_5</name>
         <locationX>0</locationX>
         <locationY>0</locationY>
     </ends>
@@ -170,7 +207,7 @@
             <targetReference>Lock_QLI_s</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>END_ELEMENT_3</targetReference>
+            <targetReference>END_ELEMENT_5</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -254,39 +291,42 @@
         <connector>
             <targetReference>Lock_Or_Unlock</targetReference>
         </connector>
-        <filterFormula>AND(
-    ISCHANGED({!$Record.Status}),
-    OR(
-        /* 1a. Status changed to Approved */
-        ISPICKVAL({!$Record.Status}, &apos;Approved&apos;),
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>OR(
+    /* 1. Status is Approved */
+    ISPICKVAL({!$Record.Status}, &apos;Approved&apos;),
 
-        /* 1b. Status changed to Rejected, only from Approved or In Review */
-        AND(
-            ISPICKVAL({!$Record.Status}, &apos;Rejected&apos;),
-            ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;In Review&apos;)
+    /* 2. Status changed to Rejected from In Review */
+    AND(
+        ISPICKVAL({!$Record.Status}, &apos;Rejected&apos;),
+        ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;In Review&apos;)
+    ),
 
+    /* 3. Status moved back from a later stage to an early stage */
+    AND(
+        OR(
+            ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Approved&apos;),
+            ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Rejected&apos;),
+            ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Presented&apos;),
+            ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Accepted&apos;),
+            ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Denied&apos;)
         ),
-
-        /* 2. Status moved back from a later stage to an early stage */
-        AND(
-            OR(
-                ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Approved&apos;),
-                ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Rejected&apos;),
-                ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Presented&apos;),
-                ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Accepted&apos;),
-                ISPICKVAL(PRIORVALUE({!$Record.Status}), &apos;Denied&apos;)
-            ),
-            OR(
-                ISPICKVAL({!$Record.Status}, &apos;Draft&apos;),
-                ISPICKVAL({!$Record.Status}, &apos;Needs Review&apos;),
-                ISPICKVAL({!$Record.Status}, &apos;In Review&apos;)
-            )
+        OR(
+            ISPICKVAL({!$Record.Status}, &apos;Draft&apos;),
+            ISPICKVAL({!$Record.Status}, &apos;Needs Review&apos;),
+            ISPICKVAL({!$Record.Status}, &apos;In Review&apos;)
         )
     )
 )</filterFormula>
         <object>Quote</object>
         <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Check_if_quote_is_approved</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>InvalidDraft</status>
 </Flow>

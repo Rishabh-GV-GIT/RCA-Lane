@@ -28,6 +28,16 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>Submit</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.Discount}</leftValue>
+                                    <operator>GE</operator>
+                                    <rightValue>20</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>FeedItem.TextPost</value>
                         </valueListItems>
                         <valueListItems>
