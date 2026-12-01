@@ -1,0 +1,29 @@
+<template>
+    <div class={containerClass}>
+        <div class="chips">
+            <template for:each={counts} for:item="c">
+                <button
+                    key={c.type}
+                    type="button"
+                    class={c.cls}
+                    data-type={c.type}
+                    aria-pressed={c.pressed}
+                    onclick={handleChipClick}
+                >
+                    <lightning-icon icon-name={c.icon} size="x-small" class="chip-icon"></lightning-icon>
+                    {c.label}
+                </button>
+            </template>
+        </div>
+        <template if:true={hasItems}>
+            <ul class="list">
+                <template for:each={items} for:item="m">
+                    <li key={m.key} class={m.cls}>
+                        <lightning-icon icon-name={m.icon} size="x-small" class="msg-icon"></lightning-icon>
+                        <span class="msg-text">{m.text}</span>
+                    </li>
+                </template>
+            </ul>
+        </template>
+    </div>
+</template>

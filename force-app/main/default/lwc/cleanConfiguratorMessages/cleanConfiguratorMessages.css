@@ -1,0 +1,60 @@
+.wrap {
+    background: #fff;
+    border-bottom: 1px solid #dddbda;
+    padding: 0.5rem 1rem;
+}
+.wrap.fixed {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+.chips {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #fff;
+    border: 1px solid #dddbda;
+    border-radius: 1rem;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+.chip:hover { filter: brightness(0.96); }
+.chip_error { border-color: #ba0517; color: #ba0517; }
+.chip_warning { border-color: #e5a800; color: #7a5b00; }
+.chip_info { border-color: #0176d3; color: #0176d3; }
+.chip_error.chip_active { background: #ba0517; color: #fff; }
+.chip_warning.chip_active { background: #ffc107; color: #3e3200; }
+.chip_info.chip_active { background: #0176d3; color: #fff; }
+.chip_error .chip-icon { --slds-c-icon-color-foreground-default: #ba0517; --sds-c-icon-color-foreground-default: #ba0517; }
+.chip_warning .chip-icon { --slds-c-icon-color-foreground-default: #e5a800; --sds-c-icon-color-foreground-default: #e5a800; }
+.chip_info .chip-icon { --slds-c-icon-color-foreground-default: #0176d3; --sds-c-icon-color-foreground-default: #0176d3; }
+.chip_error.chip_active .chip-icon,
+.chip_info.chip_active .chip-icon { --slds-c-icon-color-foreground-default: #fff; --sds-c-icon-color-foreground-default: #fff; }
+.chip_warning.chip_active .chip-icon { --slds-c-icon-color-foreground-default: #3e3200; --sds-c-icon-color-foreground-default: #3e3200; }
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.msg {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    margin-top: 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+}
+.msg_error { background: #fde8e8; color: #ba0517; border-left: 3px solid #ba0517; }
+.msg_warning { background: #fff7d6; color: #5c4400; border-left: 3px solid #ffc107; }
+.msg_info { background: #e8f3fd; color: #014486; border-left: 3px solid #0176d3; }
+.msg_error .msg-icon { --slds-c-icon-color-foreground-default: #ba0517; --sds-c-icon-color-foreground-default: #ba0517; }
+.msg_warning .msg-icon { --slds-c-icon-color-foreground-default: #e5a800; --sds-c-icon-color-foreground-default: #e5a800; }
+.msg_info .msg-icon { --slds-c-icon-color-foreground-default: #0176d3; --sds-c-icon-color-foreground-default: #0176d3; }
